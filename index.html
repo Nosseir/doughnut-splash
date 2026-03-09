@@ -1054,6 +1054,13 @@
         });
 		
 		const aboutModal = setupModal('about-modal', '.open-about-btn', 'close-about-btn', 'about-overlay');
+		// Check for URL hashes on page load to open modals automatically
+        window.addEventListener('DOMContentLoaded', () => {
+            // If the URL ends in #contact, open the contact modal
+            if (window.location.hash === '#contact') {
+                contactModal.open();
+            }
+        });
 
     </script>
 </body>
