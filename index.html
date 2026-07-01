@@ -865,53 +865,49 @@
     <!-- Booking Modal (Netlify Form) -->
     <div id="booking-modal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 sm:p-6 md:p-12 animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
         <div id="booking-overlay" class="absolute inset-0 bg-slate-900/50 backdrop-blur-md cursor-pointer transition-opacity" aria-hidden="true"></div>
-        <div class="relative w-full max-w-3xl max-h-[90vh] bg-[#fffafb] rounded-[3rem] shadow-[0_30px_80px_rgba(0,0,0,0.4)] border border-white overflow-hidden flex flex-col animate-slide-up">
+        <div class="relative w-full max-w-5xl max-h-[calc(100vh-1rem)] md:max-h-[calc(100vh-2rem)] bg-[#fffafb] rounded-[2rem] md:rounded-[2.5rem] shadow-[0_30px_80px_rgba(0,0,0,0.4)] border border-white overflow-hidden flex flex-col animate-slide-up">
             
-            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-5 p-8 md:p-10 border-b border-pink-100/50 bg-white/80 backdrop-blur-md">
-                <div>
-                    <h2 id="booking-modal-title" class="text-4xl md:text-[3rem] font-playful font-black text-[#e91374] tracking-tight">Book Your Event</h2>
-                    <a href="https://g.page/r/CU4PDqGsZ36tEBM/review" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#fcefb4] text-[#e91374] rounded-full font-playful font-black text-lg shadow-sm border-2 border-white hover:-translate-y-1 hover:shadow-md transition-all">
+            <div class="flex flex-row justify-between items-center gap-4 p-5 md:p-6 border-b border-pink-100/50 bg-white/80 backdrop-blur-md">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 md:gap-5 min-w-0">
+                    <h2 id="booking-modal-title" class="text-3xl md:text-[2.6rem] font-playful font-black text-[#e91374] tracking-tight leading-none">Book Your Event</h2>
+                    <a href="https://g.page/r/CU4PDqGsZ36tEBM/review" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#fcefb4] text-[#e91374] rounded-full font-playful font-black text-base md:text-lg shadow-sm border-2 border-white hover:-translate-y-1 hover:shadow-md transition-all whitespace-nowrap">
                         <i data-lucide="star" width="20" height="20" fill="currentColor" aria-hidden="true"></i>
                         Add Google Review
                     </a>
                 </div>
-                <button id="close-booking-btn" class="p-4 bg-slate-50 hover:bg-pink-50 rounded-full transition-colors text-slate-400 hover:text-[#e91374] shadow-sm border border-slate-100 group" aria-label="Close booking form">
-                    <i data-lucide="x" width="28" height="28" class="group-hover:scale-110 transition-transform" aria-hidden="true"></i>
+                <button id="close-booking-btn" class="shrink-0 p-3 bg-slate-50 hover:bg-pink-50 rounded-full transition-colors text-slate-400 hover:text-[#e91374] shadow-sm border border-slate-100 group" aria-label="Close booking form">
+                    <i data-lucide="x" width="24" height="24" class="group-hover:scale-110 transition-transform" aria-hidden="true"></i>
                 </button>
             </div>
 
-            <div class="p-8 md:p-10 overflow-y-auto custom-scrollbar relative bg-[#fffafb]">
-                <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6">
+            <div class="p-5 md:p-6 overflow-y-auto lg:overflow-visible custom-scrollbar relative bg-[#fffafb]">
+                <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4">
                     <input class="hidden" name="bot-field">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="name">Your Name</label>
-                            <input type="text" id="name" name="name" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="John Doe">
+                            <label class="block text-slate-700 font-bold mb-1 font-playful text-lg" for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-base text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="John Doe">
                         </div>
                         <div>
-                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="email">Email Address</label>
-                            <input type="email" id="email" name="email" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="john@example.com">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="(555) 000-0000">
+                            <label class="block text-slate-700 font-bold mb-1 font-playful text-lg" for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-base text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="john@example.com">
                         </div>
                         <div>
-                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="city">City</label>
-                            <input type="text" id="city" name="city" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="Los Angeles">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="event-date">Event Date</label>
-                            <input type="date" id="event-date" name="event-date" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm">
+                            <label class="block text-slate-700 font-bold mb-1 font-playful text-lg" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-base text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="(555) 000-0000">
                         </div>
                         <div>
-                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="party-type">Type of Party</label>
+                            <label class="block text-slate-700 font-bold mb-1 font-playful text-lg" for="city">City</label>
+                            <input type="text" id="city" name="city" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-base text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="Los Angeles">
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-1 font-playful text-lg" for="event-date">Event Date</label>
+                            <input type="date" id="event-date" name="event-date" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-base text-slate-700 font-medium placeholder-slate-400 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-1 font-playful text-lg" for="party-type">Type of Party</label>
                             <div class="relative">
-                                <select id="party-type" name="party-type" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm appearance-none cursor-pointer">
+                                <select id="party-type" name="party-type" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-base text-slate-700 font-medium placeholder-slate-400 shadow-sm appearance-none cursor-pointer">
                                     <option value="" disabled selected>Select an option...</option>
                                     <option value="School Event">School Event</option>
                                     <option value="Private Party">Private Party / Birthday</option>
@@ -926,11 +922,11 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="message">Tell us more!</label>
-                        <textarea id="message" name="message" rows="4" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm resize-none" placeholder="Approximate guest count, location, special requests..."></textarea>
+                        <label class="block text-slate-700 font-bold mb-1 font-playful text-lg" for="message">Tell us more!</label>
+                        <textarea id="message" name="message" rows="3" required class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-base text-slate-700 font-medium placeholder-slate-400 shadow-sm resize-none" placeholder="Approximate guest count, location, special requests..."></textarea>
                     </div>
-                    <div class="pt-4">
-                        <button type="submit" class="w-full magnetic-button font-playful text-2xl px-8 py-5 bg-[#e91374] text-white rounded-full flex items-center justify-center gap-3 shadow-[0_10px_20px_rgba(233,19,116,0.4)] hover:shadow-[0_5px_10px_rgba(233,19,116,0.6)] transition-all group overflow-hidden relative border-2 border-pink-400">
+                    <div>
+                        <button type="submit" class="w-full magnetic-button font-playful text-2xl px-8 py-4 bg-[#e91374] text-white rounded-full flex items-center justify-center gap-3 shadow-[0_10px_20px_rgba(233,19,116,0.4)] hover:shadow-[0_5px_10px_rgba(233,19,116,0.6)] transition-all group overflow-hidden relative border-2 border-pink-400">
                             <span class="relative z-10 flex items-center gap-2">Send Request <i data-lucide="send" width="24" height="24"></i></span>
                         </button>
                     </div>
