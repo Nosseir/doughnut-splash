@@ -867,8 +867,14 @@
         <div id="booking-overlay" class="absolute inset-0 bg-slate-900/50 backdrop-blur-md cursor-pointer transition-opacity" aria-hidden="true"></div>
         <div class="relative w-full max-w-3xl max-h-[90vh] bg-[#fffafb] rounded-[3rem] shadow-[0_30px_80px_rgba(0,0,0,0.4)] border border-white overflow-hidden flex flex-col animate-slide-up">
             
-            <div class="flex justify-between items-center p-8 md:p-10 border-b border-pink-100/50 bg-white/80 backdrop-blur-md">
-                <h2 id="booking-modal-title" class="text-4xl md:text-[3rem] font-playful font-black text-[#e91374] tracking-tight">Book Your Event</h2>
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-5 p-8 md:p-10 border-b border-pink-100/50 bg-white/80 backdrop-blur-md">
+                <div>
+                    <h2 id="booking-modal-title" class="text-4xl md:text-[3rem] font-playful font-black text-[#e91374] tracking-tight">Book Your Event</h2>
+                    <a href="https://g.page/r/CU4PDqGsZ36tEBM/review" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#fcefb4] text-[#e91374] rounded-full font-playful font-black text-lg shadow-sm border-2 border-white hover:-translate-y-1 hover:shadow-md transition-all">
+                        <i data-lucide="star" width="20" height="20" fill="currentColor" aria-hidden="true"></i>
+                        Add Google Review
+                    </a>
+                </div>
                 <button id="close-booking-btn" class="p-4 bg-slate-50 hover:bg-pink-50 rounded-full transition-colors text-slate-400 hover:text-[#e91374] shadow-sm border border-slate-100 group" aria-label="Close booking form">
                     <i data-lucide="x" width="28" height="28" class="group-hover:scale-110 transition-transform" aria-hidden="true"></i>
                 </button>
@@ -882,19 +888,21 @@
                             <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="name">Your Name</label>
                             <input type="text" id="name" name="name" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="John Doe">
                         </div>
-					<div class="grid grid-cols-1 gap-6">
-						<div>
-							<label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="email">Email Address</label>
-							<input type="email" id="email" name="email" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="john@example.com">
-						</div>
-					</div>
-
-					<div class="grid grid-cols-1 gap-6 mt-6">
-						<div>
-							<label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="phone">Phone Number</label>
-							<input type="tel" id="phone" name="phone" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="(555) 000-0000">
-						</div>
-					</div>                    </div>
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="(555) 000-0000">
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="city">City</label>
+                            <input type="text" id="city" name="city" required class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-100 focus:border-[#e91374] focus:outline-none focus:ring-4 focus:ring-[#e91374]/20 transition-all text-lg text-slate-700 font-medium placeholder-slate-400 shadow-sm" placeholder="Los Angeles">
+                        </div>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-slate-700 font-bold mb-2 font-playful text-xl" for="event-date">Event Date</label>
