@@ -1,6 +1,8 @@
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync} from 'node:fs'
 import {dirname} from 'node:path'
 import {execFileSync} from 'node:child_process'
+import {randomUUID, createHash} from 'node:crypto'
+import {base} from './src/content.mjs'
 import sharp from 'sharp'
 import {pages, layout} from './src/layout.mjs'
 import {head, discovery} from './src/seo.mjs'
@@ -11,6 +13,8 @@ function emit(path, data) {
 }
 cpSync('public','dist',{recursive:true})
 copyFileSync('src/site.js','dist/site.js')
+copyFileSync('node_modules/web-vitals/dist/web-vitals.js','dist/web-vitals.js')
+copyFileSync('node_modules/web-vitals/LICENSE','dist/web-vitals-license.txt')
 for (const family of ['fredoka','nunito','caveat']) {
   const dir = 'node_modules/@fontsource-variable/'+family
   copyFileSync(dir+'/files/'+family+'-latin-wght-normal.woff2','dist/'+family+'.woff2')
@@ -25,10 +29,28 @@ function inlineIcons(html) {
     return `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" ${Object.entries(config).map(([k,v])=>`${k}="${v}"`).join(' ')}>${svg.split(/<svg[^>]*>/)[1].trim()}`
   })
 }
+const fingerprints = {}
 for (const p of pages) {
   const file = p.slug==='404' ? '404.html' : (p.slug ? p.slug+'/' : '')+'index.html'
-  emit(file, head(p)+'\n<body data-event="' + (p.service?.type || '') + '">'+inlineIcons(layout(p))+'</body></html>\n')
+  const city = p.local?.city || ''
+  const html = head(p)+'\n<body data-area="'+city+'" data-event="' + (p.service?.type || '') + '">'+inlineIcons(layout(p))+'</body></html>\n'
+  emit(file, html)
+  if (!p.hidden) fingerprints[p.url]=createHash('sha256').update(html.replaceAll('\r\n','\n')).digest('hex')
 }
+let submission = null
+if(process.env.CONTEXT==='production' && process.env.NETLIFY==='true') {
+  let previous = {}
+  try {
+    const res=await fetch(base+'/page-versions.json',{signal:AbortSignal.timeout(4000)})
+    if(res.ok) previous=await res.json() || {}
+  } catch { console.warn('Could not compare with previous release') }
+  const key=randomUUID().replaceAll('-','')
+  const urlList=Object.keys(fingerprints).filter(url=>fingerprints[url]!==previous[url])
+  emit(key+'.txt',key)
+  emit('page-versions.json',JSON.stringify(fingerprints))
+  submission={host:new URL(base).host,key,keyLocation:base+'/'+key+'.txt',urlList}
+}
+writeFileSync('indexnow-build.mjs','export default '+JSON.stringify(submission)+'\n')
 for(const [file,data] of Object.entries(discovery(pages))) emit(file,data+'\n')
 execFileSync(process.execPath,['node_modules/tailwindcss/lib/cli.js','-i','src/site.css','-o','dist/site.css','--content','./dist/**/*.html','--minify'],{stdio:'inherit'})
 

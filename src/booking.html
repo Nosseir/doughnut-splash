@@ -1,5 +1,8 @@
 <form name="booking" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4">
     <input type="hidden" name="form-name" value="booking">
+    <input type="hidden" name="discovery-source" value="unknown">
+    <input type="hidden" name="landing-page" value="unknown">
+    <input type="hidden" name="inquiry-page" value="unknown">
     <label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <div>
@@ -41,6 +44,10 @@
         <div>
             <label for="guest-count">Estimated guest count</label>
             <input type="number" name="guest-count" id="guest-count" min="1" step="1" inputmode="numeric" placeholder="e.g. 75" required>
+        </div>
+        <div>
+            <label for="first-serving">Serving time (optional)</label>
+            <input type="time" name="first-serving" id="first-serving">
         </div>
     </div>
     <div>

@@ -1,4 +1,5 @@
 import {base, name, email, instagram, area, services, menu} from './content.mjs'
+import {areas, areaPath} from './areas.mjs'
 
 const provider = {'@id':base+'/#business'}
 const catering = s => ({
@@ -17,7 +18,8 @@ const business = {
   email, sameAs:[instagram], servesCuisine:['Dessert','Mini doughnuts'],
   description: 'Family-owned live mini doughnut catering. '+area,
   address:{'@type':'PostalAddress',addressLocality:'Chino',addressRegion:'CA',addressCountry:'US'},
-  areaServed:['Chino','Inland Empire','Riverside County','San Bernardino County','Orange County','Los Angeles'],
+  areaServed:[...areas.map(a=>({'@type':a.city==='Orange County'?'AdministrativeArea':'City',
+    name:a.city+', California'})),'Inland Empire','Riverside County','San Bernardino County'],
   hasMenu:flavors, makesOffer:services.map(s=>({'@type':'Offer',itemOffered:catering(s)}))
 }
 export function head(p) {
@@ -28,6 +30,28 @@ export function head(p) {
     description:p.description, about:provider,
     mainEntity:p.service ? {'@id':catering(p.service)['@id']} : p.slug==='menu' ? {'@id':flavors['@id']} : provider
   }]
+  if (p.local) {
+    const service = {'@type':'Service','@id':url+'#service',name:p.title,
+      serviceType:'On-site mini doughnut catering',provider,url,description:p.description,
+      areaServed:business.areaServed.find(a=>a.name===p.local.city+', California')}
+    graph[1].mainEntity={'@id':service['@id']}
+    graph.push(service)
+  }
+  if(p.slug==='service-areas'){
+    graph[1]['@type']='CollectionPage'
+    graph[1].mainEntity={'@type':'ItemList',itemListElement:areas.map((a,i)=>({
+      '@type':'ListItem',position:i+1,name:a.city,url:base+'/'+areaPath(a)+'/'
+    }))}
+  }
+  if(p.slug && !p.hidden){
+    const trail = [[name,base+'/']]
+    if (p.local) trail.push(['Service areas',base+'/service-areas/'])
+    trail.push([p.local?.city || p.title,url])
+    graph[1].breadcrumb={'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>({
+      '@type':'ListItem',name,item,position:i+1
+    }))}
+  }
+  graph[1].isPartOf={'@type':'WebSite','@id':base+'/#website',name,url:base+'/',publisher:provider}
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">

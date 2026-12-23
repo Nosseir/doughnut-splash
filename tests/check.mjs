@@ -3,10 +3,24 @@ import {readFileSync,existsSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 import {server} from './serve.mjs'
 import {pages} from '../src/layout.mjs'
+import {notify} from '../netlify/functions/deploy-succeeded.mjs'
 
 const issues = []
 const shots = process.env.SHOTS
 const sitemap = readFileSync('dist/sitemap.xml','utf8')
+const fixture = {key:'test-only',keyLocation:'https://example.com/test-only.txt',urlList:['https://example.com/'],host:'example.com'}
+const calls = []
+await notify(fixture, async (url,options)=>{
+  calls.push(url)
+  if (options.method==='POST') {
+    assert.deepEqual(JSON.parse(options.body),fixture)
+    return new Response(null,{status:202})
+  }
+  return new Response(fixture.key)
+})
+assert.deepEqual(calls,[fixture.keyLocation,'https://api.indexnow.org/indexnow'])
+await assert.rejects(notify(fixture,async()=>new Response('stale')),/verification file/)
+console.log('Simulated IndexNow submission and stale release protection passed')
 for (const p of pages) {
   assert.equal(sitemap.includes('<loc>'+p.url+'</loc>'),!p.hidden)
 }
@@ -66,7 +80,17 @@ try {
     assert.equal(result.h1,1,slug)
     assert.deepEqual(result.duplicates,[],slug)
     assert.ok(result.loaded)
-    if(!p.hidden){assert.equal(result.canonical,p.url);assert.deepEqual(result.schema,[2])}
+    if(!p.hidden){assert.equal(result.canonical,p.url);assert.deepEqual(result.schema,[p.local?3:2])}
+    if(p.local){
+      const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph']
+      assert.equal(graph[2].areaServed.name, p.local.city+', California')
+      assert.equal(graph[1].breadcrumb.itemListElement.at(-1).item,p.url)
+      assert.equal(await page.inputValue('#city'),p.local.city==='Orange County'?'':p.local.city)
+      assert.equal(await page.inputValue('#first-serving'),'')
+      await page.fill('#serving','00:20')
+      assert.match(await page.locator('output').innerText(),/11:20 PM the previous day/)
+      assert.equal(await page.inputValue('#first-serving'),'00:20')
+    }
     for(const href of result.hrefs){
       const [file,id]=href.split('#')
       const target=file==='/missing/'?'dist/404.html':'dist'+file+'index.html'
@@ -88,7 +112,8 @@ try {
       if(bad.length) issues.push([slug,width,bad])
       if(shots && ['', 'weddings','booking','menu'].includes(slug) && [390,1440].includes(width)) await page.screenshot({path:'../'+(slug||'home')+width+'.png'})
     }
-    if(['','weddings','menu','faq','about','booking'].includes(slug)) await inspect(slug||'home')
+    if(['','weddings','menu','faq','about','booking','service-areas','service-areas/rancho-cucamonga'].includes(slug)) await inspect(slug||'home')
+    if(shots && slug==='service-areas/rancho-cucamonga') await page.screenshot({path:'../rancho.png',fullPage:true})
     console.log('Checked',path)
   }
   await page.setViewportSize({width:360,height:650})
@@ -108,6 +133,9 @@ try {
   await page.goto(base+'/#contact')
   await page.locator('#contact-modal[open]').waitFor()
   await page.keyboard.press('Escape')
+  await page.goto(base+'/service-areas/chino/?utm_source=chatgpt.com&private=omit')
+  await page.locator('header [data-open=booking]').click()
+  await page.waitForFunction(()=>window.dataLayer.some(item=>item.event==='web_vital' && item.metric==='LCP'))
   await page.goto(base+'/weddings/')
   await page.locator('header [data-open=booking]').click()
   assert.equal(await page.inputValue('#party-type'),'Wedding')
@@ -128,6 +156,9 @@ try {
   await page.waitForURL(base+'/thanks/')
   assert.equal(request.get('form-name'),'booking')
   assert.equal(request.get('guest-count'),'80')
+  assert.equal(request.get('discovery-source'),'ChatGPT')
+  assert.equal(request.get('landing-page'),'/service-areas/chino/')
+  assert.equal(request.get('inquiry-page'),'/weddings/')
   const plain = await browser.newPage({javaScriptEnabled:false})
   await plain.route('**/*',local)
   await plain.goto(base+'/')
