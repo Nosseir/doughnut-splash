@@ -94,20 +94,16 @@ function whenNear(elements, action, margin) {
   },{rootMargin:margin})
   elements.forEach(el=>observer.observe(el))
 }
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-if (!reduced.matches) {
-  document.documentElement.classList.add('watch')
-  whenNear(document.querySelectorAll('.reveal,.reveal-zoom'), el=>el.classList.add('active'), '50px')
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    document.querySelectorAll('.magnetic-button').forEach(button=>{
-      button.onpointermove = e=>{
-        if (reduced.matches) return
-        const rect=button.getBoundingClientRect()
-        button.style.translate = (e.clientX-rect.left-rect.width/2)*0.06+'px '+(e.clientY-rect.top-rect.height/2)*0.06+'px'
-      }
-      button.onpointerleave=()=>button.style.translate=''
-    })
-  }
+document.documentElement.classList.add('watch')
+whenNear(document.querySelectorAll('.reveal,.reveal-zoom'), el=>el.classList.add('active'), '50px')
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.querySelectorAll('.magnetic-button').forEach(button=>{
+    button.onpointermove = e=>{
+      const rect=button.getBoundingClientRect()
+      button.style.translate = (e.clientX-rect.left-rect.width/2)*0.06+'px '+(e.clientY-rect.top-rect.height/2)*0.06+'px'
+    }
+    button.onpointerleave=()=>button.style.translate=''
+  })
 }
 whenNear(document.querySelectorAll('.embedsocial-hashtag'), widget=>{
   const script=document.createElement('script')

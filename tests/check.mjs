@@ -14,7 +14,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const base = 'http://127.0.0.1:'+server.address().port
 const browser = await chromium.launch({channel:process.env.BROWSER || 'chrome'})
 try {
-  const page = await browser.newPage({reducedMotion:'reduce'})
+  const page = await browser.newPage()
   page.setDefaultTimeout(4000)
   page.on('pageerror', e=>issues.push(e.message))
   const local = async route=>{
@@ -22,7 +22,30 @@ try {
     return route.continue()
   }
   await page.route('**/*',local)
+  for (const reducedMotion of ['reduce','no-preference']) {
+    await page.emulateMedia({reducedMotion})
+    await page.goto(base+'/')
+    assert.ok(await page.evaluate(()=>document.documentElement.classList.contains('watch')))
+    assert.equal(await page.locator('#hero h1').evaluate(el=>getComputedStyle(el).animationName),'pageFadeInUp')
+    for(const selector of ['.animate-marquee','.animate-marquee-reverse']) {
+      const start = await page.locator(selector).evaluate(el=>getComputedStyle(el).transform)
+      await page.waitForFunction(({selector,start})=>{
+        const style = getComputedStyle(document.querySelector(selector))
+        return style.animationPlayState==='running' && style.transform!=='none' && style.transform!==start
+      }, {selector,start})
+    }
+  }
+  console.log('Full motion verified with both OS preferences')
+  // Check layout and contrast after entrances and viewport transitions settle.
+  const settle = () => page.evaluate(async () => {
+    await document.fonts.ready
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    await Promise.allSettled(document.getAnimations()
+      .filter(a=>Number.isFinite(a.effect.getComputedTiming().endTime))
+      .map(a=>a.finished))
+  })
   async function inspect(label) {
+    await settle()
     await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
     const failures=await page.evaluate(async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>[n.target.join(' '),n.failureSummary.slice(0,160)]).slice(0,6)]))
     if(failures.length) issues.push([label,failures])
@@ -52,6 +75,7 @@ try {
     }
     for (const width of [320,390,768,1024,1440]) {
       await page.setViewportSize({width,height:width<600?844:900})
+      if (!slug) await settle()
       const bad=await page.evaluate(()=>{
         const out=[]
         if(document.documentElement.scrollWidth>innerWidth) out.push('page overflow')

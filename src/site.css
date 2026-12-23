@@ -349,11 +349,6 @@ form button:disabled{opacity:.65}
  main>section:last-child .magnetic-button{padding:1rem .6rem;font-size:1.15rem}
 }
 @media(max-width:600px){.service-grid{grid-template-columns:1fr;gap:2rem}.service-grid a{transform:rotate(-1deg)}.service-grid a:nth-child(even){transform:rotate(1deg)}}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
- .page-enter,.reveal,.reveal-zoom{opacity:1!important;transform:none!important}
-}
-
 
 .motion{position:relative;align-self:center;margin-top:1.5rem;font-weight:800;text-decoration:underline;text-underline-offset:.25rem;color:#102946}
 .paused .ribbons *{animation-play-state:paused}
@@ -362,10 +357,4 @@ form button:disabled{opacity:.65}
   .final-cta .sticker-shadow{font-size:1.6rem;top:-2.75rem}
   #hero .parallax:not([data-factor="0.25"]){opacity:.4}
   #experience .w-\[120\%\]{width:110%;height:110%;left:-5%;bottom:-5%}
-}
-@media(prefers-reduced-motion:reduce){
-  .motion,.ribbons>div:nth-child(2),.animate-marquee>div:nth-child(n+5),.animate-marquee svg{display:none}
-  .animate-marquee{width:100%;flex-wrap:wrap;justify-content:center;gap:1rem 2rem}
-  .animate-marquee>div{margin:0}
-  .animate-marquee span{font-size:clamp(1.5rem,3.5vw,3.3rem);color:var(--ink);filter:none}
 }
