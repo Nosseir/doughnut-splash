@@ -358,34 +358,3 @@ form button:disabled{opacity:.65}
   #hero .parallax:not([data-factor="0.25"]){opacity:.4}
   #experience .w-\[120\%\]{width:110%;height:110%;left:-5%;bottom:-5%}
 }
-
-.local-guide nav{margin-bottom:2.5rem}
-.local-guide nav a{color:var(--blue);text-decoration:underline}
-.local-guide .more{line-height:1.55}
-.local-guide .next h2{font-size:clamp(2rem,4vw,3.25rem)}
-.local-guide .next .pill{margin-top:1rem}
-.local-guide .steps h3,.example h3{font:600 1.55rem/1.15 var(--title)}
-.example{background:#ffedf4;border-left:.5rem solid var(--pink);padding:clamp(1.25rem,3vw,2.5rem);border-radius:0 1.5rem 1.5rem 0}
-.example p{max-width:72ch;margin:1rem 0}
-.planner:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:1rem}
-.planner label,.planner output{font-weight:800}
-.planner input{width:10rem}
-.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;margin-block:2.5rem}
-.directory a{padding:1.6rem;border-radius:1.75rem;background:#ffe5ef;transition:transform .2s}
-.directory a:nth-child(even){background:#d7f3ff}
-.directory strong{display:block;font:600 1.75rem var(--title);margin-bottom:.5rem}
-.directory a:hover{transform:translateY(-4px)}
-.nearby{padding:3rem 0 5rem;text-align:center}
-.nearby h2{font:700 clamp(2.1rem,5vw,3.75rem)/1.1 var(--title)}
-.nearby div{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:1.8rem auto;max-width:850px}
-.nearby div a{background:#d7f3ff;color:#164960;font:600 1.12rem var(--title);padding:.7rem 1.15rem;border-radius:2rem}
-.nearby div a:hover{background:#ffe5ef;color:var(--pink)}
-body[data-area]:not([data-area=""]) .inside h1{font-size:clamp(2.55rem,5.4vw,5rem)}
-body[data-area]:not([data-area=""]) .inside .hand{font-size:clamp(1.75rem,3.1vw,2.65rem)}
-@media(max-width:760px){
- .local-guide .next .pill{font-size:1.1rem;padding:.85rem 1rem}
- .local-guide .next .more{margin-top:1rem}
- .local-guide .next{padding:1.35rem}
- .planner:not([hidden]){gap:.75rem}
- .local-guide .next a{max-width:100%}
-}

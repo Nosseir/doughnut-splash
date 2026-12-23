@@ -8,6 +8,14 @@ import {notify} from '../netlify/functions/deploy-succeeded.mjs'
 const issues = []
 const shots = process.env.SHOTS
 const sitemap = readFileSync('dist/sitemap.xml','utf8')
+const formerAreas = ['chino','chino-hills','ontario','riverside','rancho-cucamonga','orange-county','los-angeles']
+const llms = readFileSync('dist/llms.txt','utf8')
+assert.equal(pages.filter(p=>p.slug.startsWith('service-areas')).length,1)
+for (const slug of formerAreas) {
+  const path='/service-areas/'+slug+'/'
+  assert.ok(!sitemap.includes(path) && !llms.includes(path))
+  assert.ok(!existsSync('dist'+path+'index.html'),path)
+}
 const fixture = {key:'test-only',keyLocation:'https://example.com/test-only.txt',urlList:['https://example.com/'],host:'example.com'}
 const calls = []
 await notify(fixture, async (url,options)=>{
@@ -28,6 +36,13 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const base = 'http://127.0.0.1:'+server.address().port
 const browser = await chromium.launch({channel:process.env.BROWSER || 'chrome'})
 try {
+  for (const slug of formerAreas) {
+    for (const ending of ['', '/']) {
+      const res = await fetch(base+'/service-areas/'+slug+ending,{redirect:'manual'})
+      assert.equal(res.status,301)
+      assert.equal(res.headers.get('location'),'/service-areas/')
+    }
+  }
   const page = await browser.newPage()
   page.setDefaultTimeout(4000)
   page.on('pageerror', e=>issues.push(e.message))
@@ -80,16 +95,14 @@ try {
     assert.equal(result.h1,1,slug)
     assert.deepEqual(result.duplicates,[],slug)
     assert.ok(result.loaded)
-    if(!p.hidden){assert.equal(result.canonical,p.url);assert.deepEqual(result.schema,[p.local?3:2])}
-    if(p.local){
+    if(!p.hidden){assert.equal(result.canonical,p.url);assert.deepEqual(result.schema,[2])}
+    assert.equal(await page.locator('#serving,#first-serving,.planner').count(),0)
+    if(slug==='service-areas'){
       const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph']
-      assert.equal(graph[2].areaServed.name, p.local.city+', California')
       assert.equal(graph[1].breadcrumb.itemListElement.at(-1).item,p.url)
-      assert.equal(await page.inputValue('#city'),p.local.city==='Orange County'?'':p.local.city)
-      assert.equal(await page.inputValue('#first-serving'),'')
-      await page.fill('#serving','00:20')
-      assert.match(await page.locator('output').innerText(),/11:20 PM the previous day/)
-      assert.equal(await page.inputValue('#first-serving'),'00:20')
+      assert.equal(await page.inputValue('#city'),'')
+      const copy=await page.locator('main').innerText()
+      for (const city of formerAreas) assert.ok(copy.toLowerCase().includes(city.replaceAll('-',' ')))
     }
     for(const href of result.hrefs){
       const [file,id]=href.split('#')
@@ -112,8 +125,8 @@ try {
       if(bad.length) issues.push([slug,width,bad])
       if(shots && ['', 'weddings','booking','menu'].includes(slug) && [390,1440].includes(width)) await page.screenshot({path:'../'+(slug||'home')+width+'.png'})
     }
-    if(['','weddings','menu','faq','about','booking','service-areas','service-areas/rancho-cucamonga'].includes(slug)) await inspect(slug||'home')
-    if(shots && slug==='service-areas/rancho-cucamonga') await page.screenshot({path:'../rancho.png',fullPage:true})
+    if(['','weddings','menu','faq','about','booking','service-areas'].includes(slug)) await inspect(slug||'home')
+    if(shots && slug==='service-areas') await page.screenshot({path:'../service-areas.png',fullPage:true})
     console.log('Checked',path)
   }
   await page.setViewportSize({width:360,height:650})
@@ -133,7 +146,8 @@ try {
   await page.goto(base+'/#contact')
   await page.locator('#contact-modal[open]').waitFor()
   await page.keyboard.press('Escape')
-  await page.goto(base+'/service-areas/chino/?utm_source=chatgpt.com&private=omit')
+  await page.goto(base+'/service-areas/?utm_source=chatgpt.com&private=omit')
+  await page.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0)
   await page.locator('header [data-open=booking]').click()
   await page.waitForFunction(()=>window.dataLayer.some(item=>item.event==='web_vital' && item.metric==='LCP'))
   await page.goto(base+'/weddings/')
@@ -157,7 +171,7 @@ try {
   assert.equal(request.get('form-name'),'booking')
   assert.equal(request.get('guest-count'),'80')
   assert.equal(request.get('discovery-source'),'ChatGPT')
-  assert.equal(request.get('landing-page'),'/service-areas/chino/')
+  assert.equal(request.get('landing-page'),'/service-areas/')
   assert.equal(request.get('inquiry-page'),'/weddings/')
   const plain = await browser.newPage({javaScriptEnabled:false})
   await plain.route('**/*',local)

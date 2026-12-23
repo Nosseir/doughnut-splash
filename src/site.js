@@ -85,26 +85,6 @@ const form = document.forms.booking
 form.elements['discovery-source'].value=entry.channel
 form.elements['landing-page'].value=entry.path
 form.elements['inquiry-page'].value=pagePath
-const city=document.body.dataset.area
-if(city && city!=='Orange County' && !form.elements.city.value) form.elements.city.value=city
-const serving=document.querySelector('#serving')
-if(serving){
-  const planner=serving.closest('.planner')
-  planner.hidden=false
-  function estimate(){
-    form.elements['first-serving'].value=serving.value
-    if(!serving.value) {
-      planner.querySelector('output').textContent='Choose a time for an estimate.'
-      return
-    }
-    const [hour,minute]=serving.value.split(':').map(Number)
-    const time=new Date(2000,0,1,hour-1,minute).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
-    planner.querySelector('output').textContent='Suggested setup around '+time+(hour===0?' the previous day.':'.')
-  }
-  estimate()
-  form.elements['first-serving'].value='' // Do not submit the suggested default as a customer choice.
-  serving.addEventListener('input',estimate)
-}
 form.addEventListener('input',()=>track('booking_started'),{once:true})
 const party = form.elements['party-type']
 if (document.body.dataset.event && !party.value) party.value = document.body.dataset.event

@@ -10,7 +10,7 @@ Run `npm test` after building. The browser checks use installed Google Chrome by
 
 ## Editing
 
-- Edit service pages, business details, menu descriptions and FAQ answers in `src/content.mjs`. The service-area directory, individual guides and venue links use `src/areas.mjs`.
+- Edit service pages, business details, menu descriptions and FAQ answers in `src/content.mjs`. The consolidated service-area page is in `src/layout.mjs`. Keep the former city URLs redirected to `/service-areas/` in `public/_redirects`.
 - Edit the homepage artwork and sections in `src/home.html`. The shared header, footer, page templates and dialogs are in `src/layout.mjs`.
 - Edit booking fields in `src/booking.html`. Keep the Netlify form name, honeypot and confirmation URL consistent with `src/site.js`.
 - `src/seo.mjs` builds the structured data, social cards, robots rules, sitemap and llms.txt. Keep business facts aligned with visible copy. Only list public canonical pages in the sitemap.

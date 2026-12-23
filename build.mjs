@@ -32,8 +32,7 @@ function inlineIcons(html) {
 const fingerprints = {}
 for (const p of pages) {
   const file = p.slug==='404' ? '404.html' : (p.slug ? p.slug+'/' : '')+'index.html'
-  const city = p.local?.city || ''
-  const html = head(p)+'\n<body data-area="'+city+'" data-event="' + (p.service?.type || '') + '">'+inlineIcons(layout(p))+'</body></html>\n'
+  const html = head(p)+'\n<body data-event="' + (p.service?.type || '') + '">'+inlineIcons(layout(p))+'</body></html>\n'
   emit(file, html)
   if (!p.hidden) fingerprints[p.url]=createHash('sha256').update(html.replaceAll('\r\n','\n')).digest('hex')
 }
